@@ -1,0 +1,16 @@
+{
+  "name": "CekBan - Pencarian Data Master Ban",
+  "short_name": "Master Ban",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230f172a'/%3E%3Ccircle cx='256' cy='256' r='165' fill='none' stroke='%23f59e0b' stroke-width='46'/%3E%3Ccircle cx='256' cy='256' r='85' fill='none' stroke='%23ffffff' stroke-width='24'/%3E%3Ccircle cx='256' cy='256' r='28' fill='%23f59e0b'/%3E%3Cpath d='M256 171v170M171 256h170M196 196l120 120M316 196L196 316' stroke='%23ffffff' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
