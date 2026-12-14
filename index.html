@@ -7,57 +7,10 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" type="image/png" href="./icon.png">
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-      /* Tampilan Khusus Layar HP (Otomatis Rapi Tanpa Geser Kiri-Kanan) */
-    @media (max-width: 768px) {
-      .header { padding: 14px 12px 18px; }
-      .title { font-size: 17px; }
-      .subtitle { font-size: 11px; }
-      .logo-icon { width: 36px; height: 36px; font-size: 18px; }
-      .search-input { padding: 12px 40px 12px 40px; font-size: 14px; }
-      .main { padding: 14px 12px; }
-
-      .table-container { background: transparent; border: none; box-shadow: none; overflow-x: visible; }
-      table, thead, tbody, th, td, tr { display: block; width: 100%; min-width: 0; }
-      thead { display: none; } /* Sembunyikan header tabel di HP */
-
-      tbody tr {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 12px;
-        margin-bottom: 10px;
-        padding: 12px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-      }
-      tbody tr:nth-child(even) { background-color: #ffffff; }
-
-      td { padding: 0; border: none; white-space: normal; }
-      .td-no { display: none; } /* Sembunyikan nomor urut agar hemat ruang */
-      
-      /* Baris 1: PNO di kiri, Ukuran Ban di kanan */
-      td:nth-child(2) { order: 1; }
-      td:nth-child(3) { order: 2; }
-
-      /* Baris 2: Nama Part penuh 1 baris */
-      .td-name { order: 3; flex: 1 1 100%; font-size: 13px; line-height: 1.4; margin: 4px 0; }
-
-      /* Baris 3: Harga di kanan bawah */
-      .td-price { order: 4; flex: 1 1 100%; text-align: right; border-top: 1px dashed #e2e8f0; padding-top: 8px; margin-top: 2px; }
-      .price-pill { font-size: 14px; padding: 4px 10px; }
-    }
-
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background: #eef2f6; color: #0f172a; padding-bottom: 50px; min-height: 100vh; }
     
-    /* Header Modern dengan Aksen Otomotif */
     .header { 
       background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 70%); 
       color: #fff; 
@@ -92,7 +45,6 @@
       font-size: 12px; 
       font-weight: 600;
       color: #e2e8f0; 
-      backdrop-filter: blur(6px);
     }
     .btn-refresh { 
       background: rgba(255, 255, 255, 0.1); 
@@ -107,7 +59,6 @@
     }
     .btn-refresh:hover { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
 
-    /* Search Box Premium */
     .search-wrapper { position: relative; }
     .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 18px; color: #64748b; pointer-events: none; }
     .search-input { 
@@ -133,36 +84,13 @@
       display: none; transition: 0.2s;
     }
     .btn-clear:hover { background: #ef4444; color: #fff; }
-
-    /* Main Content */
+    /* Bagian 1 Selesai */
+    /* Bagian 2 Mulai */
     .main { padding: 24px 20px; }
-    .info-bar { 
-      display: none; 
-      justify-content: space-between; 
-      align-items: center; 
-      margin-bottom: 14px; 
-      padding: 0 4px;
-    }
-    .result-pill {
-      background: #dbeafe;
-      color: #1e40af;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 99px;
-      border: 1px solid #bfdbfe;
-    }
+    .info-bar { display: none; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 0 4px; }
+    .result-pill { background: #dbeafe; color: #1e40af; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 99px; border: 1px solid #bfdbfe; }
 
-    /* Tabel Modern & Proporsional */
-    .table-container { 
-      display: none; 
-      width: 100%; 
-      overflow-x: auto; 
-      background: #ffffff; 
-      border-radius: 16px; 
-      border: 1px solid #e2e8f0; 
-      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08); 
-    }
+    .table-container { display: none; width: 100%; overflow-x: auto; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08); }
     table { width: 100%; border-collapse: collapse; min-width: 780px; }
     thead { background: #1e293b; color: #f8fafc; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; }
     th { padding: 15px 18px; text-align: left; font-weight: 700; white-space: nowrap; }
@@ -173,94 +101,60 @@
     tbody tr:hover { background-color: #fffbeb; }
 
     td { padding: 14px 18px; font-size: 14px; vertical-align: middle; white-space: nowrap; }
-
     .td-no { width: 55px; text-align: center; color: #94a3b8; font-weight: 700; font-size: 13px; }
-    
-    .pno-badge { 
-      font-family: 'JetBrains Mono', monospace; 
-      font-size: 13px; 
-      font-weight: 700; 
-      background: #f1f5f9; 
-      color: #334155; 
-      padding: 5px 10px; 
-      border-radius: 8px; 
-      border: 1px solid #cbd5e1; 
-      display: inline-block; 
-    }
-    
-    .size-badge { 
-      font-size: 12px; 
-      font-weight: 800; 
-      background: linear-gradient(135deg, #fef3c7, #fde68a); 
-      color: #92400e; 
-      padding: 5px 11px; 
-      border-radius: 8px; 
-      border: 1px solid #fcd34d; 
-      display: inline-block; 
-    }
-
-    .brand-tag {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #e0e7ff;
-      color: #3730a3;
-      margin-right: 8px;
-      letter-spacing: 0.3px;
-    }
-
+    .pno-badge { font-family: monospace; font-size: 13px; font-weight: 700; background: #f1f5f9; color: #334155; padding: 5px 10px; border-radius: 8px; border: 1px solid #cbd5e1; display: inline-block; }
+    .size-badge { font-size: 12px; font-weight: 800; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; padding: 5px 11px; border-radius: 8px; border: 1px solid #fcd34d; display: inline-block; }
+    .brand-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: #e0e7ff; color: #3730a3; margin-right: 8px; letter-spacing: 0.3px; }
     .td-name { font-weight: 600; color: #0f172a; }
-    
     .td-price { text-align: right; }
-    .price-pill {
-      display: inline-block;
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      font-size: 15px;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-variant-numeric: tabular-nums;
-    }
+    .price-pill { display: inline-block; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-size: 15px; font-weight: 800; padding: 6px 14px; border-radius: 8px; font-variant-numeric: tabular-nums; }
 
-    /* Initial & Empty State Card */
-    .state-box { 
-      text-align: center; 
-      padding: 75px 24px; 
-      background: #ffffff; 
-      border-radius: 20px; 
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
-    }
-    .state-icon-wrap {
-      width: 68px; height: 68px;
-      background: #fef3c7;
-      color: #d97706;
-      border-radius: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      margin-bottom: 16px;
-    }
+    .state-box { text-align: center; padding: 75px 24px; background: #ffffff; border-radius: 20px; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06); }
+    .state-icon-wrap { width: 68px; height: 68px; background: #fef3c7; color: #d97706; border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 32px; margin-bottom: 16px; }
     .state-title { font-size: 18px; font-weight: 800; color: #1e293b; margin-bottom: 8px; }
     .state-desc { font-size: 14px; color: #64748b; max-width: 420px; margin: 0 auto; line-height: 1.5; }
-    .kbd-hint {
-      display: inline-block;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f172a;
+    .kbd-hint { display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 8px; font-family: monospace; font-size: 13px; font-weight: 700; color: #0f172a; }
+
+    /* Tampilan Khusus Layar HP */
+    @media (max-width: 768px) {
+      .header { padding: 14px 12px 18px; }
+      .title { font-size: 17px; }
+      .subtitle { font-size: 11px; }
+      .logo-icon { width: 36px; height: 36px; font-size: 18px; }
+      .search-input { padding: 12px 40px 12px 40px; font-size: 14px; }
+      .main { padding: 14px 12px; }
+
+      .table-container { background: transparent; border: none; box-shadow: none; overflow-x: visible; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; min-width: 0; }
+      thead { display: none; }
+
+      tbody tr {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        padding: 12px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      tbody tr:nth-child(even) { background-color: #ffffff; }
+
+      td { padding: 0; border: none; white-space: normal; }
+      .td-no { display: none; }
+      td:nth-child(2) { order: 1; }
+      td:nth-child(3) { order: 2; }
+      .td-name { order: 3; flex: 1 1 100%; font-size: 13px; line-height: 1.4; margin: 4px 0; }
+      .td-price { order: 4; flex: 1 1 100%; text-align: right; border-top: 1px dashed #e2e8f0; padding-top: 8px; margin-top: 2px; }
+      .price-pill { font-size: 14px; padding: 4px 10px; }
     }
   </style>
 </head>
+<!-- Bagian 2 Selesai -->
+<!-- Bagian 3 Mulai -->
 <body>
 
   <div class="header">
@@ -292,14 +186,12 @@
       <span id="resultCount" class="result-pill">Ditemukan 0 data</span>
     </div>
 
-    <!-- Tampilan Awal Kosong -->
     <div id="initialState" class="state-box">
       <div class="state-icon-wrap">🛞</div>
       <div class="state-title">Siap Mencari Data Master Ban</div>
       <div class="state-desc">Masukkan ukuran ban seperti <span class="kbd-hint">185/65 R15</span> pada kolom di atas untuk melihat daftar kode part dan harga.</div>
     </div>
 
-    <!-- Hasil Pencarian Tabel Memanjang ke Samping -->
     <div id="tableWrapper" class="table-container">
       <table>
         <thead>
@@ -315,7 +207,6 @@
       </table>
     </div>
 
-    <!-- Tampilan Jika Data Tidak Ditemukan -->
     <div id="emptyState" class="state-box" style="display: none;">
       <div class="state-icon-wrap" style="background: #fee2e2; color: #dc2626;">📭</div>
       <div class="state-title">Ukuran Ban Tidak Ditemukan</div>
